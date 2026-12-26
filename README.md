@@ -10,7 +10,7 @@ CutPilot turns a YouTube video and a plain-English request into captioned, 30–
 
 The Scout finds the relevant dialogue, the Editor adjusts the cut, and the Reviewer approves it. The 41-second export includes Marques discussing the Agenda Calendar widget around **27:19** in the source.
 
-[![Watch the spoken moment search demo. The Scout hands a passage to the Editor, the Reviewer evaluates the cut, and Marques discusses the widget.](docs/demos/spoken-moment-search.gif)](docs/demos/spoken-moment-search.mp4)
+https://github.com/user-attachments/assets/e7fd2989-81de-49f9-b6bc-841309eb4634
 
 [**Watch the full spoken moment search demo with audio** · 47 seconds](docs/demos/spoken-moment-search.mp4)
 
@@ -20,7 +20,7 @@ The Scout finds the relevant dialogue, the Editor adjusts the cut, and the Revie
 
 The Scout searches **897 sampled frames** from a 29:53 video and returns three ranked thumbnails. The demo selects **match #3 at 13:44.5**, where the host is holding the Rainy 75 V2. The Editor compares five cuts around that frame, and the Reviewer approves a 47-second clip that includes the selected shot.
 
-[![Watch the visual search demo. Ranked thumbnails lead to the selected keyboard frame and a finished vertical clip.](docs/demos/visual-search.gif)](docs/demos/visual-search.mp4)
+https://github.com/user-attachments/assets/129b9aed-775a-4c96-8657-1bcb77c153d7
 
 [**Watch the full visual search demo with audio** · 51 seconds](docs/demos/visual-search.mp4)
 
