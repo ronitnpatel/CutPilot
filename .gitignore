@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.venv/
+.ruff_cache/
+.cutpilot/
+exports/
+__pycache__/
+*.log
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
