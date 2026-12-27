@@ -1,8 +1,8 @@
 # Resume the CutPilot demo recording
 
-The widget demo is complete. See [the 47-second demo with longer caption holds](../exports/CutPilot-Widget-Demo-Readable.mp4) and [the 41-second generated clip](../exports/CutPilot-Agenda-Calendar-Clip.mp4). The run used the exact prompt below and included the discussion near 27:19.
+The 47-second [Topic Search demo](https://github.com/ronitnpatel/CutPilot#topic-search--from-a-transcript-match-to-a-finished-clip) used the exact prompt below and included the discussion near 27:19.
 
-The second demo covers visual search. See [the 51-second keyboard demo](../exports/CutPilot-Keyboard-Visual-Search-Demo.mp4) and [the 47-second generated clip](../exports/CutPilot-Keyboard-Clip.mp4). The prompt was “Find the white keyboard with a mix of white and black keycaps.” The Scout returned the Rainy 75 V2 shot at 13:44.5 as match #3 from 897 indexed frames.
+The 51-second [Visual Search Demo](https://github.com/ronitnpatel/CutPilot#visual-search-demo) used the prompt “Find the white keyboard with a mix of white and black keycaps.” The Scout returned the Rainy 75 V2 shot at 13:44.5 as match #3 from 897 indexed frames.
 
 ## Input
 
@@ -34,4 +34,4 @@ The second demo covers visual search. See [the 51-second keyboard demo](../expor
 - Show progress during long processing periods with a small fast-forward indicator displaying the actual speed multiplier, such as 8×. Return to normal speed for meaningful decisions and revisions. Use real progress information where available.
 - Place short explanatory captions in a dedicated strip below the app footage. Add space to the video canvas for the strip so the interface stays fully visible. Keep the same approach during fullscreen clip playback, away from existing subtitles.
 
-Existing recording helper .cutpilot/record.mjs records a previous visual-search replay. Adapt it for this fresh Agent team run and fullscreen playback. The app normally runs at http://127.0.0.1:3000 with npm.cmd run dev. Ollama may be needed for agent decisions.
+The app normally runs at http://127.0.0.1:3000 with npm.cmd run dev. Ollama may be needed for agent decisions.

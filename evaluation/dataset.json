@@ -1,0 +1,411 @@
+{
+  "videos": {
+    "hubble": {
+      "title": "Frontier Field interview with Padi Boyd",
+      "credit": "NASA Goddard Space Flight Center, Scientific Visualization Studio",
+      "page": "https://svs.gsfc.nasa.gov/12299/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a012200/a012299/12299_Padi_Boyd_Hubble_LS.webm",
+      "captions": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a012200/a012299/12299_Padi_Boyd_Hubble_LS-en_US.srt",
+      "sha256": "338c972578aba6927b812cec057f4b0c74218ba47ee324ae225117737d4cd4fc"
+    },
+    "bennu": {
+      "title": "OSIRIS-REx Earth flyby with Michelle Thaller",
+      "credit": "NASA Goddard Space Flight Center, Scientific Visualization Studio",
+      "page": "https://svs.gsfc.nasa.gov/12713/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a012700/a012713/Thaller_OSIRIS-REx_EGA_Interview.webm",
+      "captions": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a012700/a012713/Thaller_OSIRIS-REx_EGA_Interview-en_US.srt",
+      "sha256": "343dbd4eca8e1085f9d829ddc3860e0ef4bc45c89e644246fb39d9abf23e5ec9"
+    },
+    "pace": {
+      "title": "Earth Day and ocean color with Dalia Kirschbaum",
+      "credit": "NASA Goddard Space Flight Center, Scientific Visualization Studio",
+      "page": "https://svs.gsfc.nasa.gov/14566/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014566/Dalia_Kirschbaum.webm",
+      "captions": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014500/a014566/Dalia_Kirschbaum-en_US.srt",
+      "sha256": "0a16eeb2fa84a5b2905a8a4d033a77bd84fb050d722f94587675830884197189"
+    },
+    "eclipse": {
+      "title": "Solar eclipse interview with Nicholeen Viall",
+      "credit": "NASA Goddard Space Flight Center, Scientific Visualization Studio",
+      "page": "https://svs.gsfc.nasa.gov/12565/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a012500/a012565/Nicki_Viall_-_eclipse_canned.webm",
+      "captions": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a012500/a012565/Nicki_Viall_-_eclipse_canned-en_US.srt",
+      "sha256": "c5fda513324d6f52f5de29d0f7d11f6fc41a5a465ccb3d548d3c0c38835d0089"
+    }
+  },
+  "cases": [
+    {
+      "id": "H01",
+      "video": "hubble",
+      "category": "spoken",
+      "prompt": "How much bigger and brighter can a distant galaxy appear through the cluster?",
+      "valid": true,
+      "ranges": [
+        [89, 95]
+      ],
+      "clip": [62, 101],
+      "evidence": "Boyd gives a magnification of ten or twenty times.",
+      "verification": "source_audio_and_captions"
+    },
+    {
+      "id": "H02",
+      "video": "hubble",
+      "category": "spoken",
+      "prompt": "Find the example of using transits to study planetary atmospheres.",
+      "valid": true,
+      "ranges": [
+        [148, 158]
+      ],
+      "clip": [116, 158],
+      "evidence": "Two planets cross a nearby star, letting Hubble probe their atmospheres.",
+      "verification": "source_audio_and_captions"
+    },
+    {
+      "id": "H03",
+      "video": "hubble",
+      "category": "challenge",
+      "prompt": "Where does the scientist compare exploring aboard a fictional ship to looking out from Earth?",
+      "valid": true,
+      "ranges": [
+        [36, 45]
+      ],
+      "clip": [25, 62],
+      "evidence": "Boyd compares the Enterprise crew with Hubble observing from Earth orbit.",
+      "verification": "source_audio_and_captions"
+    },
+    {
+      "id": "H04",
+      "video": "hubble",
+      "category": "audio",
+      "prompt": "Find the reporter's impressed reaction just before she asks where to see more pictures.",
+      "valid": true,
+      "ranges": [
+        [197, 201]
+      ],
+      "clip": [166, 210],
+      "evidence": "After the discussion of early galaxies, the reporter expresses amazement and asks for a link.",
+      "verification": "source_audio_and_captions"
+    },
+    {
+      "id": "H05",
+      "video": "hubble",
+      "category": "visual",
+      "prompt": "Find a glowing ball on a black wire grid with a curved yellow line.",
+      "valid": true,
+      "ranges": [
+        [76, 82]
+      ],
+      "evidence": "A lensing animation shows a bright mass deflecting a ray.",
+      "verification": "source_frames"
+    },
+    {
+      "id": "H06",
+      "video": "hubble",
+      "category": "visual",
+      "prompt": "Show me two dark dots crossing the face of a red star.",
+      "valid": true,
+      "ranges": [
+        [145, 147]
+      ],
+      "evidence": "Two silhouetted planets appear simultaneously on the stellar disk.",
+      "verification": "source_frames"
+    },
+    {
+      "id": "H07",
+      "video": "hubble",
+      "category": "visual",
+      "prompt": "Find the full-screen photo of two interacting spiral galaxies, one above the other.",
+      "valid": true,
+      "ranges": [
+        [171, 177]
+      ],
+      "evidence": "A large spiral with a smaller curved companion fills the shot.",
+      "verification": "source_frames"
+    },
+    {
+      "id": "H08",
+      "video": "hubble",
+      "category": "no_match",
+      "prompt": "Where does the guest explain how astronauts replaced Hubble's gyroscopes?",
+      "valid": false,
+      "ranges": [],
+      "evidence": "The interview covers discoveries and observing techniques, with no gyroscope repair discussion.",
+      "verification": "full_publisher_captions"
+    },
+    {
+      "id": "B01",
+      "video": "bennu",
+      "category": "spoken",
+      "prompt": "How big is the asteroid compared with buildings?",
+      "valid": true,
+      "ranges": [
+        [30, 36]
+      ],
+      "clip": [10, 45],
+      "evidence": "Thaller compares its size with a mountain or large building, then gives its width.",
+      "verification": "source_audio_and_captions"
+    },
+    {
+      "id": "B02",
+      "video": "bennu",
+      "category": "challenge",
+      "prompt": "Find the shortcut that saves both time and propellant.",
+      "valid": true,
+      "ranges": [
+        [61, 67]
+      ],
+      "evidence": "Earth's gravitational deflection saves fuel and travel time.",
+      "verification": "source_audio_and_captions"
+    },
+    {
+      "id": "B03",
+      "video": "bennu",
+      "category": "audio",
+      "prompt": "Catch the moment she apologizes and corrects the sample weight mid-sentence.",
+      "valid": true,
+      "ranges": [
+        [101, 105]
+      ],
+      "clip": [76, 110],
+      "evidence": "She starts at 200 grams, interrupts herself and gives a range starting at 60 grams.",
+      "verification": "source_audio_and_captions"
+    },
+    {
+      "id": "B04",
+      "video": "bennu",
+      "category": "spoken",
+      "prompt": "Why are meteorites on Earth chemically different from untouched asteroid material?",
+      "valid": true,
+      "ranges": [
+        [114, 121]
+      ],
+      "clip": [95, 133],
+      "evidence": "Passage through the atmosphere heats the rocks and changes their chemistry.",
+      "verification": "source_audio_and_captions"
+    },
+    {
+      "id": "B05",
+      "video": "bennu",
+      "category": "spoken",
+      "prompt": "Find the plan to parachute the capsule back to Utah.",
+      "valid": true,
+      "ranges": [
+        [159, 166]
+      ],
+      "clip": [138, 174],
+      "evidence": "The sample returns in a capsule with a planned landing near the Great Salt Lake.",
+      "verification": "source_audio_and_captions"
+    },
+    {
+      "id": "B06",
+      "video": "bennu",
+      "category": "visual",
+      "prompt": "Find the Eiffel Tower and a skyscraper beside a gray asteroid.",
+      "valid": true,
+      "ranges": [
+        [30, 41]
+      ],
+      "evidence": "Two structures provide scale against a dark blue background.",
+      "verification": "source_frames"
+    },
+    {
+      "id": "B07",
+      "video": "bennu",
+      "category": "visual",
+      "prompt": "Show the technicians in white cleanroom suits leaning together over the work surface.",
+      "valid": true,
+      "ranges": [
+        [98, 104]
+      ],
+      "evidence": "Several people in protective clothing examine a component together.",
+      "verification": "source_frames"
+    },
+    {
+      "id": "B08",
+      "video": "bennu",
+      "category": "visual",
+      "prompt": "Find the bright green cone scanning a rocky body against black space.",
+      "valid": true,
+      "ranges": [
+        [94, 97]
+      ],
+      "evidence": "A green scanning beam covers the rotating asteroid before a cut to the lab.",
+      "verification": "source_frames"
+    },
+    {
+      "id": "B09",
+      "video": "bennu",
+      "category": "visual",
+      "prompt": "Show the round red and white striped parachute from above.",
+      "valid": true,
+      "ranges": [
+        [171, 172]
+      ],
+      "evidence": "A striped canopy opens over a landscape just before the ground view.",
+      "verification": "source_frames"
+    },
+    {
+      "id": "P01",
+      "video": "pace",
+      "category": "spoken",
+      "prompt": "Why does chlorophyll make parts of the ocean look green?",
+      "valid": true,
+      "ranges": [
+        [31, 41]
+      ],
+      "clip": [11, 49],
+      "evidence": "Kirschbaum connects green ocean color to chlorophyll in phytoplankton.",
+      "verification": "source_audio_and_captions"
+    },
+    {
+      "id": "P02",
+      "video": "pace",
+      "category": "challenge",
+      "prompt": "Where does she compare a handful of shades with hundreds?",
+      "valid": true,
+      "ranges": [
+        [73, 81]
+      ],
+      "clip": [56, 106],
+      "evidence": "The comparison moves from four to six greens to over two hundred with PACE.",
+      "verification": "source_audio_and_captions"
+    },
+    {
+      "id": "P03",
+      "video": "pace",
+      "category": "spoken",
+      "prompt": "How did Canadian wildfires affect air quality in Washington, DC?",
+      "valid": true,
+      "ranges": [
+        [130, 138]
+      ],
+      "clip": [114, 162],
+      "evidence": "Smoke travels far enough to affect air quality across the border.",
+      "verification": "source_audio_and_captions"
+    },
+    {
+      "id": "P04",
+      "video": "pace",
+      "category": "spoken",
+      "prompt": "Which month in 2023 broke the temperature record?",
+      "valid": true,
+      "ranges": [
+        [179, 183]
+      ],
+      "clip": [171, 210],
+      "evidence": "She identifies July while describing temperature extremes.",
+      "verification": "source_audio_and_captions"
+    },
+    {
+      "id": "P05",
+      "video": "pace",
+      "category": "spoken",
+      "prompt": "What fraction of the heat do oceans absorb?",
+      "valid": true,
+      "ranges": [
+        [263, 270]
+      ],
+      "clip": [260, 310],
+      "evidence": "She quotes a 90 percent share of the heat.",
+      "verification": "source_audio_and_captions"
+    },
+    {
+      "id": "P06",
+      "video": "pace",
+      "category": "challenge",
+      "prompt": "Find the connection between studying our own air and searching for habitable worlds.",
+      "valid": true,
+      "ranges": [
+        [341, 351]
+      ],
+      "clip": [320, 362],
+      "evidence": "She connects Earth's atmosphere to Webb observations of other planets.",
+      "verification": "source_audio_and_captions"
+    },
+    {
+      "id": "P07",
+      "video": "pace",
+      "category": "no_match",
+      "prompt": "Where does she give the recipe for making sourdough bread?",
+      "valid": false,
+      "ranges": [],
+      "evidence": "No cooking instructions occur anywhere in the interview.",
+      "verification": "full_publisher_captions"
+    },
+    {
+      "id": "E01",
+      "video": "eclipse",
+      "category": "spoken",
+      "prompt": "Find the explanation of a tree acting like a pinhole projector.",
+      "valid": true,
+      "ranges": [
+        [167, 175]
+      ],
+      "clip": [147, 182],
+      "evidence": "The gaps in a tree project crescent shapes in its shadow.",
+      "verification": "source_audio_and_captions"
+    },
+    {
+      "id": "E02",
+      "video": "eclipse",
+      "category": "audio",
+      "prompt": "Find her excited reaction about getting to see the corona she studies.",
+      "valid": true,
+      "ranges": [
+        [189, 195]
+      ],
+      "clip": [189, 219],
+      "evidence": "Viall emphatically expresses excitement about observing her research subject in person.",
+      "verification": "source_audio_and_captions"
+    },
+    {
+      "id": "E03",
+      "video": "eclipse",
+      "category": "spoken",
+      "prompt": "How can a citizen scientist contribute with a phone and a thermometer?",
+      "valid": true,
+      "ranges": [
+        [321, 329]
+      ],
+      "clip": [293, 334],
+      "evidence": "She invites viewers to record observations using the GLOBE Observer app.",
+      "verification": "source_audio_and_captions"
+    },
+    {
+      "id": "E04",
+      "video": "eclipse",
+      "category": "challenge",
+      "prompt": "Which spacecraft normally faces the other way but will turn to watch Earth?",
+      "valid": true,
+      "ranges": [
+        [365, 373]
+      ],
+      "clip": [343, 379],
+      "evidence": "The Lunar Reconnaissance Orbiter switches from observing the Moon to Earth.",
+      "verification": "source_audio_and_captions"
+    },
+    {
+      "id": "E05",
+      "video": "eclipse",
+      "category": "visual",
+      "prompt": "Find the scientist holding up dark eclipse glasses with both hands.",
+      "valid": true,
+      "ranges": [
+        [62, 68],
+        [76, 84]
+      ],
+      "evidence": "She raises the frames twice against her black top.",
+      "verification": "source_frames"
+    },
+    {
+      "id": "E06",
+      "video": "eclipse",
+      "category": "no_match",
+      "prompt": "Find the explanation of why the Moon turns red during a lunar eclipse.",
+      "valid": false,
+      "ranges": [],
+      "evidence": "The discussion concerns the solar eclipse. There is no explanation of lunar reddening.",
+      "verification": "full_publisher_captions"
+    }
+  ]
+}

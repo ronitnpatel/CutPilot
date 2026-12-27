@@ -1,0 +1,1369 @@
+{
+  "dataset_sha256": "f80df2d7c12039343bd75412580c562fee36de1291a178890d59c566b26db7e2",
+  "preparation": {
+    "hubble": {
+      "transcription_s": 10.8282,
+      "read_s": 0.0124
+    },
+    "bennu": {
+      "transcription_s": 13.1069,
+      "read_s": 0.0105
+    },
+    "pace": {
+      "transcription_s": 18.5173,
+      "read_s": 0.0126
+    },
+    "eclipse": {
+      "transcription_s": 17.2281,
+      "read_s": 0.0151
+    }
+  },
+  "results": {
+    "H01": {
+      "minilm": {
+        "seconds": 0.3086,
+        "cuts": [
+          [
+            69.72,
+            101.08
+          ],
+          [
+            163.02,
+            195.96
+          ],
+          [
+            34.2,
+            66.14
+          ]
+        ],
+        "metrics": {
+          "hit1": true,
+          "hit3": true,
+          "inclusion": true,
+          "tiou": 0.8004094165813717
+        }
+      },
+      "draft": {
+        "seconds": 31.3904,
+        "cuts": [
+          [
+            163.02,
+            204.4
+          ]
+        ],
+        "metrics": {
+          "hit1": false,
+          "inclusion": false,
+          "tiou": 0.0
+        }
+      },
+      "agents": {
+        "seconds": 41.4507,
+        "cuts": [
+          [
+            163.02,
+            204.4
+          ]
+        ],
+        "outcome": "approved",
+        "events": [
+          "approved"
+        ],
+        "metrics": {
+          "hit1": false,
+          "inclusion": false,
+          "tiou": 0.0,
+          "completion": true
+        }
+      },
+      "render": {
+        "cut": [
+          162.617,
+          204.4
+        ],
+        "seconds": 41.792,
+        "size": [
+          720,
+          1280
+        ]
+      }
+    },
+    "H02": {
+      "minilm": {
+        "seconds": 0.3539,
+        "cuts": [
+          [
+            111.92,
+            158.2
+          ],
+          [
+            158.84,
+            204.4
+          ]
+        ],
+        "metrics": {
+          "hit1": true,
+          "hit3": true,
+          "inclusion": true,
+          "tiou": 0.9075194468452898
+        }
+      },
+      "draft": {
+        "seconds": 20.3549,
+        "cuts": [
+          [
+            111.92,
+            165.82
+          ]
+        ],
+        "metrics": {
+          "hit1": true,
+          "inclusion": true,
+          "tiou": 0.7792207792207794
+        }
+      },
+      "agents": {
+        "seconds": 32.2426,
+        "cuts": [
+          [
+            111.92,
+            165.82
+          ]
+        ],
+        "outcome": "approved",
+        "events": [
+          "approved"
+        ],
+        "metrics": {
+          "hit1": true,
+          "inclusion": true,
+          "tiou": 0.7792207792207794,
+          "completion": true
+        }
+      }
+    },
+    "H03": {
+      "minilm": {
+        "seconds": 0.4682,
+        "cuts": [
+          [
+            101.46,
+            150.32
+          ],
+          [
+            23.54,
+            66.14
+          ]
+        ],
+        "metrics": {
+          "hit1": false,
+          "hit3": true,
+          "inclusion": false,
+          "tiou": 0.0
+        }
+      },
+      "draft": {
+        "seconds": 19.7184,
+        "cuts": [
+          [
+            23.54,
+            69.24
+          ]
+        ],
+        "metrics": {
+          "hit1": true,
+          "inclusion": true,
+          "tiou": 0.8096280087527353
+        }
+      },
+      "agents": {
+        "seconds": 31.531,
+        "cuts": [
+          [
+            23.54,
+            69.24
+          ]
+        ],
+        "outcome": "approved",
+        "events": [
+          "approved"
+        ],
+        "metrics": {
+          "hit1": true,
+          "inclusion": true,
+          "tiou": 0.8096280087527353,
+          "completion": true
+        }
+      }
+    },
+    "H04": {
+      "minilm": {
+        "seconds": 0.3727,
+        "cuts": [
+          [
+            158.84,
+            204.4
+          ],
+          [
+            19.92,
+            66.14
+          ]
+        ],
+        "metrics": {
+          "hit1": true,
+          "hit3": true,
+          "inclusion": true,
+          "tiou": 0.7505863956215795
+        }
+      },
+      "draft": {
+        "seconds": 31.4991,
+        "cuts": [
+          [
+            158.84,
+            198.14
+          ]
+        ],
+        "metrics": {
+          "hit1": true,
+          "inclusion": false,
+          "tiou": 0.6282251759186862
+        }
+      },
+      "agents": {
+        "seconds": 43.1403,
+        "cuts": [
+          [
+            158.84,
+            198.14
+          ]
+        ],
+        "outcome": "approved",
+        "events": [
+          "approved"
+        ],
+        "metrics": {
+          "hit1": true,
+          "inclusion": false,
+          "tiou": 0.6282251759186862,
+          "completion": true
+        }
+      }
+    },
+    "H05": {
+      "clip": {
+        "times": [
+          79.512,
+          125.008,
+          180.513
+        ],
+        "indexed": false,
+        "cold_s": 32.6624,
+        "seconds": 0.7725,
+        "metrics": {
+          "hit1": true,
+          "hit3": true
+        }
+      }
+    },
+    "H06": {
+      "clip": {
+        "times": [
+          145.512,
+          173.506,
+          45.512
+        ],
+        "indexed": true,
+        "seconds": 0.8087,
+        "metrics": {
+          "hit1": true,
+          "hit3": true
+        }
+      }
+    },
+    "H07": {
+      "clip": {
+        "times": [
+          174.007,
+          50.016,
+          91.007
+        ],
+        "indexed": true,
+        "seconds": 0.7833,
+        "metrics": {
+          "hit1": true,
+          "hit3": true
+        }
+      }
+    },
+    "H08": {
+      "minilm": {
+        "seconds": 0.5066,
+        "cuts": [
+          [
+            111.92,
+            158.2
+          ],
+          [
+            158.84,
+            204.4
+          ],
+          [
+            0,
+            49.42
+          ]
+        ],
+        "metrics": {
+          "no_match": false
+        }
+      },
+      "draft": {
+        "seconds": 24.8237,
+        "cuts": [
+          [
+            116.12,
+            158.2
+          ]
+        ]
+      },
+      "agents": {
+        "seconds": 37.4188,
+        "cuts": [
+          [
+            116.12,
+            158.2
+          ]
+        ],
+        "outcome": "approved",
+        "events": [
+          "approved"
+        ],
+        "metrics": {
+          "no_match": false
+        }
+      }
+    },
+    "B01": {
+      "minilm": {
+        "seconds": 0.454,
+        "cuts": [
+          [
+            14.44,
+            44.66
+          ],
+          [
+            75.98,
+            117.86
+          ]
+        ],
+        "metrics": {
+          "hit1": true,
+          "hit3": true,
+          "inclusion": true,
+          "tiou": 0.8634285714285714
+        }
+      },
+      "draft": {
+        "seconds": 15.1198,
+        "cuts": [
+          [
+            14.44,
+            44.66
+          ]
+        ],
+        "metrics": {
+          "hit1": true,
+          "inclusion": true,
+          "tiou": 0.8634285714285714
+        }
+      },
+      "agents": {
+        "seconds": 24.1119,
+        "cuts": [
+          [
+            14.44,
+            44.66
+          ]
+        ],
+        "outcome": "approved",
+        "events": [
+          "approved"
+        ],
+        "metrics": {
+          "hit1": true,
+          "inclusion": true,
+          "tiou": 0.8634285714285714,
+          "completion": true
+        }
+      },
+      "render": {
+        "cut": [
+          14.44,
+          44.895
+        ],
+        "seconds": 30.464,
+        "size": [
+          720,
+          1280
+        ]
+      }
+    },
+    "B02": {
+      "minilm": {
+        "seconds": 0.3663,
+        "cuts": [],
+        "metrics": {
+          "hit1": false,
+          "hit3": false,
+          "inclusion": false
+        }
+      },
+      "agents": {
+        "seconds": 0.6189,
+        "cuts": [],
+        "outcome": "empty",
+        "events": [],
+        "metrics": {
+          "hit1": false,
+          "inclusion": false,
+          "completion": false
+        }
+      }
+    },
+    "B03": {
+      "minilm": {
+        "seconds": 0.3751,
+        "cuts": [],
+        "metrics": {
+          "hit1": false,
+          "hit3": false,
+          "inclusion": false,
+          "tiou": 0.0
+        }
+      },
+      "agents": {
+        "seconds": 0.5872,
+        "cuts": [],
+        "outcome": "empty",
+        "events": [],
+        "metrics": {
+          "hit1": false,
+          "inclusion": false,
+          "tiou": 0.0,
+          "completion": false
+        }
+      }
+    },
+    "B04": {
+      "minilm": {
+        "seconds": 0.2922,
+        "cuts": [
+          [
+            87.48,
+            132.32
+          ],
+          [
+            14.44,
+            44.66
+          ],
+          [
+            136.89,
+            173.95
+          ]
+        ],
+        "metrics": {
+          "hit1": true,
+          "hit3": true,
+          "inclusion": true,
+          "tiou": 0.8198594024604569
+        }
+      },
+      "draft": {
+        "seconds": 15.5941,
+        "cuts": [
+          [
+            138.73,
+            173.95
+          ]
+        ],
+        "metrics": {
+          "hit1": false,
+          "inclusion": false,
+          "tiou": 0.0
+        }
+      },
+      "agents": {
+        "seconds": 26.1392,
+        "cuts": [
+          [
+            138.73,
+            173.95
+          ]
+        ],
+        "outcome": "approved",
+        "events": [
+          "approved"
+        ],
+        "metrics": {
+          "hit1": false,
+          "inclusion": false,
+          "tiou": 0.0,
+          "completion": true
+        }
+      }
+    },
+    "B05": {
+      "minilm": {
+        "seconds": 0.3953,
+        "cuts": [
+          [
+            136.89,
+            173.95
+          ]
+        ],
+        "metrics": {
+          "hit1": true,
+          "hit3": true,
+          "inclusion": true,
+          "tiou": 0.9687415790891937
+        }
+      },
+      "draft": {
+        "seconds": 11.2207,
+        "cuts": [
+          [
+            138.73,
+            173.95
+          ]
+        ],
+        "metrics": {
+          "hit1": true,
+          "inclusion": true,
+          "tiou": 0.9783333333333333
+        }
+      },
+      "agents": {
+        "seconds": 21.05,
+        "cuts": [
+          [
+            138.73,
+            173.95
+          ]
+        ],
+        "outcome": "approved",
+        "events": [
+          "approved"
+        ],
+        "metrics": {
+          "hit1": true,
+          "inclusion": true,
+          "tiou": 0.9783333333333333,
+          "completion": true
+        }
+      }
+    },
+    "B06": {
+      "clip": {
+        "times": [
+          38.505,
+          155.005,
+          94.011
+        ],
+        "indexed": false,
+        "cold_s": 29.5118,
+        "seconds": 0.747,
+        "metrics": {
+          "hit1": true,
+          "hit3": true
+        }
+      }
+    },
+    "B07": {
+      "clip": {
+        "times": [
+          103.503,
+          151.001,
+          179.513
+        ],
+        "indexed": true,
+        "seconds": 0.655,
+        "metrics": {
+          "hit1": true,
+          "hit3": true
+        }
+      }
+    },
+    "B08": {
+      "clip": {
+        "times": [
+          96.513,
+          36.003,
+          56.006
+        ],
+        "indexed": true,
+        "seconds": 0.7245,
+        "metrics": {
+          "hit1": true,
+          "hit3": true
+        }
+      }
+    },
+    "B09": {
+      "clip": {
+        "times": [
+          172.005,
+          52.002,
+          89.506
+        ],
+        "indexed": true,
+        "seconds": 0.7805,
+        "metrics": {
+          "hit1": false,
+          "hit3": false
+        }
+      }
+    },
+    "P01": {
+      "minilm": {
+        "seconds": 0.316,
+        "cuts": [
+          [
+            10.55,
+            48.69
+          ],
+          [
+            55.86,
+            107.14
+          ],
+          [
+            263.82,
+            312.46
+          ]
+        ],
+        "metrics": {
+          "hit1": true,
+          "hit3": true,
+          "inclusion": true,
+          "tiou": 0.9802340702210662
+        }
+      },
+      "draft": {
+        "seconds": 16.9161,
+        "cuts": [
+          [
+            10.55,
+            41.39
+          ]
+        ],
+        "metrics": {
+          "hit1": true,
+          "inclusion": true,
+          "tiou": 0.7903771131339401
+        }
+      },
+      "agents": {
+        "seconds": 25.4444,
+        "cuts": [
+          [
+            10.55,
+            41.39
+          ]
+        ],
+        "outcome": "approved",
+        "events": [
+          "approved"
+        ],
+        "metrics": {
+          "hit1": true,
+          "inclusion": true,
+          "tiou": 0.7903771131339401,
+          "completion": true
+        }
+      }
+    },
+    "P02": {
+      "minilm": {
+        "seconds": 0.3526,
+        "cuts": [],
+        "metrics": {
+          "hit1": false,
+          "hit3": false,
+          "inclusion": false,
+          "tiou": 0.0
+        }
+      },
+      "agents": {
+        "seconds": 1.2076,
+        "cuts": [],
+        "outcome": "empty",
+        "events": [],
+        "metrics": {
+          "hit1": false,
+          "inclusion": false,
+          "tiou": 0.0,
+          "completion": false
+        }
+      }
+    },
+    "P03": {
+      "minilm": {
+        "seconds": 0.3131,
+        "cuts": [
+          [
+            123.97,
+            162.43
+          ]
+        ],
+        "metrics": {
+          "hit1": true,
+          "hit3": true,
+          "inclusion": true,
+          "tiou": 0.785257072062771
+        }
+      },
+      "draft": {
+        "seconds": 13.7396,
+        "cuts": [
+          [
+            123.97,
+            162.43
+          ]
+        ],
+        "metrics": {
+          "hit1": true,
+          "inclusion": true,
+          "tiou": 0.785257072062771
+        }
+      },
+      "agents": {
+        "seconds": 21.1979,
+        "cuts": [
+          [
+            123.97,
+            162.43
+          ]
+        ],
+        "outcome": "approved",
+        "events": [
+          "approved"
+        ],
+        "metrics": {
+          "hit1": true,
+          "inclusion": true,
+          "tiou": 0.785257072062771,
+          "completion": true
+        }
+      }
+    },
+    "P04": {
+      "minilm": {
+        "seconds": 0.6101,
+        "cuts": [
+          [
+            171.71,
+            210.41
+          ],
+          [
+            263.82,
+            312.46
+          ],
+          [
+            55.86,
+            107.14
+          ]
+        ],
+        "metrics": {
+          "hit1": true,
+          "hit3": true,
+          "inclusion": true,
+          "tiou": 0.9715808170515097
+        }
+      },
+      "draft": {
+        "seconds": 17.5021,
+        "cuts": [
+          [
+            55.86,
+            107.14
+          ]
+        ],
+        "metrics": {
+          "hit1": false,
+          "inclusion": false,
+          "tiou": 0.0
+        }
+      },
+      "agents": {
+        "seconds": 27.1828,
+        "cuts": [
+          [
+            55.86,
+            107.14
+          ]
+        ],
+        "outcome": "approved",
+        "events": [
+          "approved"
+        ],
+        "metrics": {
+          "hit1": false,
+          "inclusion": false,
+          "tiou": 0.0,
+          "completion": true
+        }
+      }
+    },
+    "P05": {
+      "minilm": {
+        "seconds": 0.3623,
+        "cuts": [
+          [
+            260.08,
+            312.46
+          ],
+          [
+            10.55,
+            48.69
+          ],
+          [
+            55.86,
+            107.14
+          ]
+        ],
+        "metrics": {
+          "hit1": true,
+          "hit3": true,
+          "inclusion": true,
+          "tiou": 0.9515821578345413
+        }
+      },
+      "draft": {
+        "seconds": 18.0156,
+        "cuts": [
+          [
+            263.82,
+            312.46
+          ]
+        ],
+        "metrics": {
+          "hit1": true,
+          "inclusion": false,
+          "tiou": 0.8802897445672898
+        }
+      },
+      "agents": {
+        "seconds": 28.3199,
+        "cuts": [
+          [
+            263.82,
+            312.46
+          ]
+        ],
+        "outcome": "approved",
+        "events": [
+          "approved"
+        ],
+        "metrics": {
+          "hit1": true,
+          "inclusion": false,
+          "tiou": 0.8802897445672898,
+          "completion": true
+        }
+      }
+    },
+    "P06": {
+      "minilm": {
+        "seconds": 0.3692,
+        "cuts": [
+          [
+            320.85,
+            364.03
+          ],
+          [
+            55.86,
+            107.14
+          ],
+          [
+            216.35,
+            251.81
+          ]
+        ],
+        "metrics": {
+          "hit1": true,
+          "hit3": true,
+          "inclusion": true,
+          "tiou": 0.9345900522371111
+        }
+      },
+      "draft": {
+        "seconds": 18.5271,
+        "cuts": [
+          [
+            320.85,
+            364.03
+          ]
+        ],
+        "metrics": {
+          "hit1": true,
+          "inclusion": true,
+          "tiou": 0.9345900522371111
+        }
+      },
+      "agents": {
+        "seconds": 27.7063,
+        "cuts": [
+          [
+            320.85,
+            364.03
+          ]
+        ],
+        "outcome": "approved",
+        "events": [
+          "approved"
+        ],
+        "metrics": {
+          "hit1": true,
+          "inclusion": true,
+          "tiou": 0.9345900522371111,
+          "completion": true
+        }
+      }
+    },
+    "P07": {
+      "minilm": {
+        "seconds": 0.4178,
+        "cuts": [],
+        "metrics": {
+          "no_match": true
+        }
+      },
+      "agents": {
+        "seconds": 1.4699,
+        "cuts": [],
+        "outcome": "empty",
+        "events": [],
+        "metrics": {
+          "no_match": true
+        }
+      }
+    },
+    "E01": {
+      "minilm": {
+        "seconds": 0.3818,
+        "cuts": [
+          [
+            148.2,
+            181.6
+          ],
+          [
+            57.28,
+            105.3
+          ]
+        ],
+        "metrics": {
+          "hit1": true,
+          "hit3": true,
+          "inclusion": true,
+          "tiou": 0.9542857142857144
+        }
+      },
+      "draft": {
+        "seconds": 11.2642,
+        "cuts": [
+          [
+            148.2,
+            181.6
+          ]
+        ],
+        "metrics": {
+          "hit1": true,
+          "inclusion": true,
+          "tiou": 0.9542857142857144
+        }
+      },
+      "agents": {
+        "seconds": 18.3609,
+        "cuts": [
+          [
+            148.2,
+            181.6
+          ]
+        ],
+        "outcome": "approved",
+        "events": [
+          "approved"
+        ],
+        "metrics": {
+          "hit1": true,
+          "inclusion": true,
+          "tiou": 0.9542857142857144,
+          "completion": true
+        }
+      }
+    },
+    "E02": {
+      "minilm": {
+        "seconds": 0.3715,
+        "cuts": [
+          [
+            12.31,
+            47.79
+          ]
+        ],
+        "metrics": {
+          "hit1": false,
+          "hit3": false,
+          "inclusion": false,
+          "tiou": 0.0
+        }
+      },
+      "draft": {
+        "seconds": 17.1531,
+        "cuts": [
+          [
+            12.31,
+            47.79
+          ]
+        ],
+        "metrics": {
+          "hit1": false,
+          "inclusion": false,
+          "tiou": 0.0
+        }
+      },
+      "agents": {
+        "seconds": 24.0742,
+        "cuts": [
+          [
+            12.31,
+            47.79
+          ]
+        ],
+        "outcome": "approved",
+        "events": [
+          "approved"
+        ],
+        "metrics": {
+          "hit1": false,
+          "inclusion": false,
+          "tiou": 0.0,
+          "completion": true
+        }
+      }
+    },
+    "E03": {
+      "minilm": {
+        "seconds": 0.4962,
+        "cuts": [
+          [
+            303.58,
+            334.44
+          ]
+        ],
+        "metrics": {
+          "hit1": true,
+          "hit3": true,
+          "inclusion": true,
+          "tiou": 0.7340733590733595
+        }
+      },
+      "draft": {
+        "seconds": 10.2434,
+        "cuts": [
+          [
+            292.48,
+            334.44
+          ]
+        ],
+        "metrics": {
+          "hit1": true,
+          "inclusion": true,
+          "tiou": 0.9771210676835086
+        }
+      },
+      "agents": {
+        "seconds": 16.2684,
+        "cuts": [
+          [
+            292.48,
+            334.44
+          ]
+        ],
+        "outcome": "approved",
+        "events": [
+          "approved"
+        ],
+        "metrics": {
+          "hit1": true,
+          "inclusion": true,
+          "tiou": 0.9771210676835086,
+          "completion": true
+        }
+      }
+    },
+    "E04": {
+      "minilm": {
+        "seconds": 0.4156,
+        "cuts": [
+          [
+            344.67,
+            379.47
+          ],
+          [
+            12.31,
+            47.79
+          ],
+          [
+            292.48,
+            334.44
+          ]
+        ],
+        "metrics": {
+          "hit1": true,
+          "hit3": true,
+          "inclusion": true,
+          "tiou": 0.9413216342199057
+        }
+      },
+      "draft": {
+        "seconds": 15.4148,
+        "cuts": [
+          [
+            303.58,
+            334.44
+          ]
+        ],
+        "metrics": {
+          "hit1": false,
+          "inclusion": false,
+          "tiou": 0.0
+        }
+      },
+      "agents": {
+        "seconds": 21.3759,
+        "cuts": [
+          [
+            303.58,
+            334.44
+          ]
+        ],
+        "outcome": "approved",
+        "events": [
+          "approved"
+        ],
+        "metrics": {
+          "hit1": false,
+          "inclusion": false,
+          "tiou": 0.0,
+          "completion": true
+        }
+      }
+    },
+    "E05": {
+      "clip": {
+        "times": [
+          42.009,
+          140.007,
+          171.004
+        ],
+        "indexed": false,
+        "cold_s": 36.6229,
+        "seconds": 0.8333,
+        "metrics": {
+          "hit1": false,
+          "hit3": false
+        }
+      }
+    },
+    "E06": {
+      "minilm": {
+        "seconds": 0.4172,
+        "cuts": [
+          [
+            344.67,
+            379.47
+          ],
+          [
+            292.48,
+            334.44
+          ],
+          [
+            12.31,
+            47.79
+          ]
+        ],
+        "metrics": {
+          "no_match": false
+        }
+      },
+      "draft": {
+        "seconds": 16.0546,
+        "cuts": [
+          [
+            348.11,
+            379.47
+          ]
+        ]
+      },
+      "agents": {
+        "seconds": 21.3815,
+        "cuts": [
+          [
+            348.11,
+            379.47
+          ]
+        ],
+        "outcome": "approved",
+        "events": [
+          "approved"
+        ],
+        "metrics": {
+          "no_match": false
+        }
+      }
+    }
+  },
+  "summary": {
+    "speech_cache": {
+      "transcription_s": {
+        "n": 4,
+        "mean": 14.92013
+      },
+      "read_s": {
+        "n": 4,
+        "mean": 0.01265
+      }
+    },
+    "minilm": {
+      "hit1": {
+        "n": 19,
+        "mean": 0.73684,
+        "count": 14
+      },
+      "hit3": {
+        "n": 19,
+        "mean": 0.78947,
+        "count": 15
+      },
+      "inclusion": {
+        "n": 19,
+        "mean": 0.73684,
+        "count": 14
+      },
+      "tiou": {
+        "n": 18,
+        "mean": 0.68686
+      },
+      "seconds": {
+        "n": 22,
+        "mean": 0.3962
+      },
+      "no_match": {
+        "n": 3,
+        "mean": 0.33333,
+        "count": 1
+      }
+    },
+    "agents": {
+      "hit1": {
+        "n": 19,
+        "mean": 0.57895,
+        "count": 11
+      },
+      "inclusion": {
+        "n": 19,
+        "mean": 0.47368,
+        "count": 9
+      },
+      "tiou": {
+        "n": 18,
+        "mean": 0.52115
+      },
+      "completion": {
+        "n": 19,
+        "mean": 0.84211,
+        "count": 16
+      },
+      "seconds": {
+        "n": 22,
+        "mean": 22.37638
+      },
+      "no_match": {
+        "n": 3,
+        "mean": 0.33333,
+        "count": 1
+      }
+    },
+    "paired_draft": {
+      "hit1": {
+        "n": 16,
+        "mean": 0.6875,
+        "count": 11
+      },
+      "inclusion": {
+        "n": 16,
+        "mean": 0.5625,
+        "count": 9
+      },
+      "tiou": {
+        "n": 16,
+        "mean": 0.5863
+      },
+      "seconds": {
+        "n": 16,
+        "mean": 17.72959
+      }
+    },
+    "paired_agents": {
+      "hit1": {
+        "n": 16,
+        "mean": 0.6875,
+        "count": 11
+      },
+      "inclusion": {
+        "n": 16,
+        "mean": 0.5625,
+        "count": 9
+      },
+      "tiou": {
+        "n": 16,
+        "mean": 0.5863
+      },
+      "completion": {
+        "n": 16,
+        "mean": 1,
+        "count": 16
+      },
+      "seconds": {
+        "n": 16,
+        "mean": 26.84978
+      }
+    },
+    "clip": {
+      "hit1": {
+        "n": 8,
+        "mean": 0.75,
+        "count": 6
+      },
+      "hit3": {
+        "n": 8,
+        "mean": 0.75,
+        "count": 6
+      },
+      "seconds": {
+        "n": 8,
+        "mean": 0.7631
+      }
+    },
+    "visual_cache": {
+      "cold_s": {
+        "n": 3,
+        "mean": 32.93237
+      },
+      "repeat_s": {
+        "n": 3,
+        "mean": 0.78427
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="436" viewBox="0 0 960 436" role="img" aria-labelledby="title desc">
+  <title id="title">Two changes in top selection from the same Hubble interview</title>
+  <desc id="desc">MiniLM found the magnification explanation and missed the Enterprise comparison. The agents missed magnification and found the Enterprise comparison.</desc>
+  <rect width="960" height="436" rx="16" fill="#f8fafc"/>
+  <g font-family="Arial, sans-serif" font-size="16" fill="#182941">
+    <text x="30" y="40" font-size="24" font-weight="bold">Where the top cut landed</text>
+    <rect x="710" y="25" width="16" height="16" fill="#f7bd47"/>
+    <text x="736" y="39">Target evidence</text>
+    <text x="30" y="84" font-size="18" font-weight="bold">H01   ·   Galaxy magnification</text>
+    <path stroke="#d6dee8" d="M180 96v106"/>
+    <path stroke="#d6dee8" d="M285 96v106"/>
+    <path stroke="#d6dee8" d="M390 96v106"/>
+    <path stroke="#d6dee8" d="M495 96v106"/>
+    <path stroke="#d6dee8" d="M600 96v106"/>
+    <path stroke="#d6dee8" d="M705 96v106"/>
+    <path stroke="#d6dee8" d="M810 96v106"/>
+    <path stroke="#d6dee8" d="M915 96v106"/>
+    <text x="30" y="119">Reference edit</text>
+    <rect x="397" y="103" width="136.5" height="21" rx="4" fill="#94a3b8"/>
+    <text x="30" y="154">MiniLM</text>
+    <rect x="424.02" y="138" width="109.76" height="21" rx="4" fill="#007a73"/>
+    <text x="30" y="189">Agent workflow</text>
+    <rect x="750.57" y="173" width="144.83" height="21" rx="4" fill="#315bb3"/>
+    <rect x="491.5" y="96" width="21" height="106" fill="#f7bd47" opacity=".9"/>
+    <text x="30" y="249" font-size="18" font-weight="bold">H03   ·   Fictional ship comparison</text>
+    <path stroke="#d6dee8" d="M180 261v106"/>
+    <text x="180" y="399" text-anchor="middle" font-size="14" fill="#40546a">0:00</text>
+    <path stroke="#d6dee8" d="M285 261v106"/>
+    <text x="285" y="399" text-anchor="middle" font-size="14" fill="#40546a">0:30</text>
+    <path stroke="#d6dee8" d="M390 261v106"/>
+    <text x="390" y="399" text-anchor="middle" font-size="14" fill="#40546a">1:00</text>
+    <path stroke="#d6dee8" d="M495 261v106"/>
+    <text x="495" y="399" text-anchor="middle" font-size="14" fill="#40546a">1:30</text>
+    <path stroke="#d6dee8" d="M600 261v106"/>
+    <text x="600" y="399" text-anchor="middle" font-size="14" fill="#40546a">2:00</text>
+    <path stroke="#d6dee8" d="M705 261v106"/>
+    <text x="705" y="399" text-anchor="middle" font-size="14" fill="#40546a">2:30</text>
+    <path stroke="#d6dee8" d="M810 261v106"/>
+    <text x="810" y="399" text-anchor="middle" font-size="14" fill="#40546a">3:00</text>
+    <path stroke="#d6dee8" d="M915 261v106"/>
+    <text x="915" y="399" text-anchor="middle" font-size="14" fill="#40546a">3:30</text>
+    <text x="30" y="284">Reference edit</text>
+    <rect x="267.5" y="268" width="129.5" height="21" rx="4" fill="#94a3b8"/>
+    <text x="30" y="319">MiniLM</text>
+    <rect x="535.11" y="303" width="171.01" height="21" rx="4" fill="#007a73"/>
+    <text x="30" y="354">Agent workflow</text>
+    <rect x="262.39" y="338" width="159.95" height="21" rx="4" fill="#315bb3"/>
+    <rect x="306" y="261" width="31.5" height="106" fill="#f7bd47" opacity=".9"/>
+    <text x="548" y="423" text-anchor="middle" font-size="14" fill="#40546a">Source time (minutes and seconds)</text>
+  </g>
+</svg>
