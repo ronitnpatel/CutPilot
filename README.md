@@ -14,8 +14,6 @@ The Scout finds the relevant dialogue, the Editor adjusts the cut, and the Revie
 
 https://github.com/user-attachments/assets/e7fd2989-81de-49f9-b6bc-841309eb4634
 
-[**Open the Topic Search video** · 47 seconds](https://github.com/user-attachments/assets/e7fd2989-81de-49f9-b6bc-841309eb4634)
-
 ### Visual Search Demo
 
 **Prompt** · “Find the white keyboard with a mix of white and black keycaps.”
@@ -23,8 +21,6 @@ https://github.com/user-attachments/assets/e7fd2989-81de-49f9-b6bc-841309eb4634
 The Scout searches **897 sampled frames** from a 29:53 video and returns three ranked thumbnails. The demo selects **match #3 at 13:44.5**, where the host is holding the Rainy 75 V2. The Editor compares five cuts around that frame, and the Reviewer approves a 47-second clip that includes the selected shot.
 
 https://github.com/user-attachments/assets/129b9aed-775a-4c96-8657-1bcb77c153d7
-
-[**Open the Visual Search video** · 51 seconds](https://github.com/user-attachments/assets/129b9aed-775a-4c96-8657-1bcb77c153d7)
 
 ## Evaluation and benchmarks
 
