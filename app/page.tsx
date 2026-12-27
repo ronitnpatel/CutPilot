@@ -1,7 +1,12 @@
 "use client";
 
 import { useRef, useState, useEffect, type FormEvent } from "react";
-import { WorkflowView, type Activity, type Evidence } from "./workflow";
+import {
+  WorkflowView,
+  type Activity,
+  type Evidence,
+  type Retrieval,
+} from "./workflow";
 import {
   ArrowLeft,
   Captions,
@@ -30,11 +35,15 @@ import {
   Scissors,
   ScanEye,
   Keyboard,
+  Users,
+  FileText,
 } from "lucide-react";
 import {
   lengths,
   validate,
-  youtubeId,
+  sourceId,
+  sourceVideo,
+  samples,
   type Clip,
   type Settings,
 } from "../lib/input";
@@ -149,10 +158,10 @@ function Results({ clips }: { clips: Clip[] }) {
 
 export default function Home() {
   const [settings, set] = useState<Settings>({
-    workflow: "agents",
+    workflow: "auto",
     url: "",
     prompt: "",
-    count: 3,
+    count: 1,
     length: "30–60 sec",
     layout: "blur",
     subtitles: true,
@@ -166,13 +175,16 @@ export default function Home() {
   const [engine, setEngine] = useState("");
   const [events, setEvents] = useState<Activity[]>([]);
   const [evidence, setEvidence] = useState<Evidence>();
+  const [retrieval, setRetrieval] = useState<Retrieval>();
   const [rank, setRank] = useState<number>();
   const visual = settings.workflow === "visual";
+  const auto = settings.workflow === "auto";
   const [showRun, setShowRun] = useState(false);
   const [restored, setRestored] = useState(false);
   const help = useRef<HTMLDialogElement>(null);
   const urlField = useRef<HTMLInputElement>(null);
-  const id = youtubeId(settings.url);
+  const id = sourceId(settings.url);
+  const sample = samples.find((s) => s.id === id);
   useEffect(() => setDark(localStorage.getItem("theme") === "dark"), []);
   useEffect(() => {
     const replay = new URLSearchParams(location.search).get("run");
@@ -180,12 +192,14 @@ export default function Home() {
     const controller = new AbortController();
     fetch(`/api/media/${replay}/workflow.json`, { signal: controller.signal })
       .then((response) => response.json())
-      .then(({ job, events, clips, engine, note, evidence }) => {
+      .then(({ job, events, clips, engine, note, evidence, retrieval }) => {
         const length = (Object.keys(lengths) as Settings["length"][]).find(
           (key) => lengths[key].join() === job.bounds.join(),
         );
         set({
-          url: "https://www.youtube.com/watch?v=" + job.id,
+          url:
+            samples.find((s) => s.id === job.id)?.url ??
+            "https://www.youtube.com/watch?v=" + job.id,
           workflow: job.workflow ?? "agents",
           prompt: job.prompt,
           count: job.count,
@@ -195,6 +209,7 @@ export default function Home() {
         });
         setEvents(events);
         setEvidence(evidence);
+        setRetrieval(retrieval);
         setRank(job.visualRank);
         setClips(clips);
         setEngine(engine);
@@ -230,6 +245,7 @@ export default function Home() {
     setWorking(true);
     setRank(visualRank);
     if (!visualRank) setEvidence(undefined);
+    setRetrieval(undefined);
     setRestored(false);
     history.replaceState(null, "", location.pathname);
     window.scrollTo(0, 0);
@@ -266,6 +282,7 @@ export default function Home() {
         for (const line of lines) {
           const message = JSON.parse(line);
           if (message.evidence) setEvidence(message.evidence);
+          if (message.retrieval) setRetrieval(message.retrieval);
           if (message.event) setEvents((prev) => [...prev, message.event]);
           if (message.error) throw new Error(message.error);
           if (message.stage) setStage(message.stage);
@@ -355,19 +372,25 @@ export default function Home() {
               }}
             >
               <div className="label">
-                <label htmlFor="url">YouTube link</label>
+                <label htmlFor="url">
+                  {sample ? "NASA Goddard · " + sample.name : "YouTube link"}
+                </label>
                 <small>Up to 60 minutes</small>
               </div>
               <div className="field url">
-                <svg
-                  viewBox="0 0 28 20"
-                  width="24"
-                  height="18"
-                  aria-hidden="true"
-                >
-                  <rect width="28" height="20" rx="5.5" fill="#ff0033" />
-                  <path fill="white" d="M11 5.5 19 10 11 14.5Z" />
-                </svg>
+                {sample ? (
+                  <Film />
+                ) : (
+                  <svg
+                    viewBox="0 0 28 20"
+                    width="24"
+                    height="18"
+                    aria-hidden="true"
+                  >
+                    <rect width="28" height="20" rx="5.5" fill="#ff0033" />
+                    <path fill="white" d="M11 5.5 19 10 11 14.5Z" />
+                  </svg>
+                )}
                 <input
                   id="url"
                   type="text"
@@ -392,20 +415,51 @@ export default function Home() {
                   </button>
                 )}
               </div>
+              {(!id || sample) && (
+                <div className="samples">
+                  <small>Try NASA footage</small>
+                  {samples.map((s) => (
+                    <button
+                      type="button"
+                      key={s.id}
+                      aria-pressed={s === sample}
+                      onClick={() =>
+                        change({
+                          url: s.url,
+                          prompt: s.prompt,
+                          workflow: "auto",
+                          count: 1,
+                        })
+                      }
+                    >
+                      {s.name}
+                    </button>
+                  ))}
+                </div>
+              )}
               {id && (
                 <details>
                   <summary>Preview original video</summary>
-                  <iframe
-                    title="Original YouTube video"
-                    src={`https://www.youtube-nocookie.com/embed/${id}`}
-                    allowFullScreen
-                  />
+                  {sample ? (
+                    <video
+                      className="samplePreview"
+                      controls
+                      preload="none"
+                      src={sourceVideo(id)}
+                    />
+                  ) : (
+                    <iframe
+                      title="Original YouTube video"
+                      src={`https://www.youtube-nocookie.com/embed/${id}`}
+                      allowFullScreen
+                    />
+                  )}
                 </details>
               )}
               <div className="mode">
                 <span>Selection method</span>
                 <div>
-                  {(["agents", "visual", "classic"] as const).map(
+                  {(["auto", "agents", "visual", "classic"] as const).map(
                     (workflow) => (
                       <button
                         key={workflow}
@@ -413,15 +467,23 @@ export default function Home() {
                         aria-pressed={settings.workflow === workflow}
                         onClick={() => change({ workflow })}
                       >
-                        {workflow === "agents" ? (
+                        {workflow === "auto" ? (
+                          <Sparkles aria-hidden="true" />
+                        ) : workflow === "agents" ? (
+                          <Users aria-hidden="true" />
+                        ) : workflow === "visual" ? (
+                          <ScanEye aria-hidden="true" />
+                        ) : (
+                          <FileText aria-hidden="true" />
+                        )}
+                        {workflow === "auto" ? (
+                          "Auto"
+                        ) : workflow === "agents" ? (
                           "Agent team"
                         ) : workflow === "visual" ? (
-                          <>
-                            <ScanEye />
-                            Visual search
-                          </>
+                          "Visual search"
                         ) : (
-                          "Classic"
+                          "Transcript search"
                         )}
                       </button>
                     ),
@@ -442,23 +504,60 @@ export default function Home() {
                   placeholder={
                     visual
                       ? "Describe an object, person or scene…"
-                      : "Find the most thought-provoking parts of this interview…"
+                      : auto
+                        ? "Find where the presenter holds up a keyboard while discussing its price…"
+                        : "Find the most thought-provoking parts of this interview…"
                   }
                 />
                 <div className="chips">
-                  {(visual ? visuals : suggestions).map(
-                    ({ icon: Icon, name, text }) => (
-                      <button
-                        type="button"
-                        key={name}
-                        aria-pressed={settings.prompt === text}
-                        onClick={() => change({ prompt: text })}
-                      >
-                        <Icon />
-                        {name}
-                      </button>
-                    ),
-                  )}
+                  {(visual
+                    ? visuals
+                    : auto
+                      ? [
+                          {
+                            name: "Speech + scene",
+                            icon: ScanEye,
+                            text:
+                              sample?.prompt ??
+                              "Find where the presenter holds up a white keyboard while discussing its price.",
+                          },
+                          {
+                            name: "Topic",
+                            icon: MessageCircle,
+                            text:
+                              sample?.name === "Bennu"
+                                ? "Find where she talks about meteorites and how their chemistry has changed."
+                                : sample
+                                  ? "Find the discussion about the atmospheres of planets."
+                                  : "Find where they talk about the biggest challenge.",
+                          },
+                          {
+                            name: "Volume spike",
+                            icon: Flame,
+                            text: "Find a sudden spike in volume.",
+                          },
+                          ...(sample?.name === "Hubble"
+                            ? [
+                                {
+                                  name: "All three",
+                                  icon: Sparkles,
+                                  text: "Find where her voice gets louder as she explains how light bends and an animation plays on screen.",
+                                },
+                              ]
+                            : []),
+                        ]
+                      : suggestions
+                  ).map(({ icon: Icon, name, text }) => (
+                    <button
+                      type="button"
+                      key={name}
+                      aria-pressed={settings.prompt === text}
+                      onClick={() => change({ prompt: text })}
+                    >
+                      <Icon />
+                      {name}
+                    </button>
+                  ))}
                 </div>
               </div>
               <div className="options">
@@ -546,6 +645,15 @@ export default function Home() {
                   </button>
                 </div>
               </div>
+              {auto && (
+                <p className="visualHint">
+                  Describe the topic and what you want to see. Auto can use
+                  nearby dialogue to find visuals. Volume changes are optional
+                  unless requested.
+                  {settings.layout === "crop" &&
+                    " Center crop can hide objects at the edges."}
+                </p>
+              )}
               {visual && (
                 <p className="visualHint">
                   Search frames with local CLIP. Pick a match for the agents to
@@ -594,9 +702,11 @@ export default function Home() {
                     ? "Creating your clips"
                     : error
                       ? "Generation stopped"
-                      : restored
-                        ? "Saved run"
-                        : "Your clips"}
+                      : auto && !clips.length
+                        ? "No matching clips"
+                        : restored
+                          ? "Saved run"
+                          : "Your clips"}
               </h2>
               {!working && (
                 <button
@@ -613,12 +723,13 @@ export default function Home() {
                 </button>
               )}
             </div>
-            {settings.workflow === "agents" || visual ? (
+            {settings.workflow === "agents" || visual || auto ? (
               <>
                 <WorkflowView
                   key={rank ?? 0}
                   visual={visual}
                   evidence={evidence}
+                  retrieval={retrieval}
                   rank={rank}
                   create={generate}
                   events={events}
@@ -633,11 +744,19 @@ export default function Home() {
               </>
             ) : (
               <div className="panel status">
-                <iframe
-                  title="Original YouTube video"
-                  src={`https://www.youtube-nocookie.com/embed/${id}`}
-                  allowFullScreen
-                />
+                {sample ? (
+                  <video
+                    controls
+                    preload="metadata"
+                    src={sourceVideo(sample.id)}
+                  />
+                ) : (
+                  <iframe
+                    title="Original YouTube video"
+                    src={`https://www.youtube-nocookie.com/embed/${id}`}
+                    allowFullScreen
+                  />
+                )}
                 <div aria-live="polite">
                   <h3>
                     {working ? <LoaderCircle className="spin" /> : <Check />}
@@ -683,9 +802,10 @@ export default function Home() {
           Describe the highlights
         </h3>
         <p>
-          Ask for a topic, a story or a type of insight. CutPilot searches the
-          transcript for matching passages and looks for natural sentence
-          breaks.
+          Use Auto for a topic, a scene or a rise in volume. Connect actions
+          with “while” to find evidence within eight seconds. Audio energy
+          cannot identify specific sounds. Agent team and Transcript search keep the
+          original topic search options.
         </p>
         <h3>
           <ScanEye />

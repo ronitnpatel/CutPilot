@@ -5,17 +5,23 @@ import subprocess
 import sys
 import traceback
 import uuid
+from threading import Lock
 
 from .agents import Model, audio_peaks, orchestrate, visual_cut
+from .auto import run_auto
 from .render import refine, render
 from .selection import clean, groq, local, sentences, windows
-from .source import ROOT, UserError, fetch, prepare
+from .source import DEMOS, ROOT, UserError, fetch, prepare
 from .transcribe import around_frame, transcribe
 from .vision import search
 
+_output = Lock()
+
 
 def send(**values):
-    print(json.dumps(values), flush=True)
+    # Progress callbacks may run on different workers. Keep NDJSON records intact.
+    with _output:
+        print(json.dumps(values), flush=True)
 
 
 def progress(message):
@@ -46,7 +52,7 @@ def speech(ffmpeg, source, anchor):
 
 def run(job):
     video_id = job["id"]
-    if not re.fullmatch(r"[\w-]{11}", video_id, re.ASCII):
+    if video_id not in DEMOS and not re.fullmatch(r"[\w-]{11}", video_id, re.ASCII):
         raise UserError("Invalid video ID.")
     ffmpeg = prepare()
     source, duration = fetch(video_id, ffmpeg, progress)
@@ -61,6 +67,7 @@ def run(job):
         cut=None,
         kind="handoff",
         choices=None,
+        **details,
     ):
         event = {
             "seq": len(events) + 1,
@@ -69,6 +76,7 @@ def run(job):
             "message": message,
             "candidate": candidate,
             "kind": kind,
+            **details,
         }
         if cut:
             event.update(start=cut.start, end=cut.end)
@@ -78,7 +86,10 @@ def run(job):
         send(event=event, stage=message)
 
     visual = job.get("workflow") == "visual"
-    agents = visual or job.get("workflow") == "agents"
+    auto = job.get("workflow") == "auto"
+    agents = auto or visual or job.get("workflow") == "agents"
+    retrieval = None
+    note = ""
     evidence = anchor = None
     if visual:
         send(engine="Local visual search · CLIP")
@@ -113,17 +124,22 @@ def run(job):
             1,
             kind="selected",
         )
-    words = clean(speech(ffmpeg, source, anchor), duration)
-    progress("Looking for complete thoughts")
-    parts = sentences(words)
-    options = windows(parts, duration, job["bounds"])
-    if not options and not visual:
-        raise UserError(
-            "Too little continuous speech. Try a wider duration range or another video."
-        )
+    if not auto:
+        words = clean(speech(ffmpeg, source, anchor), duration)
+        progress("Looking for complete thoughts")
+        parts = sentences(words)
+        options = windows(parts, duration, job["bounds"])
+        if not options and not visual:
+            raise UserError(
+                "Too little continuous speech. Try a wider duration range or another video."
+            )
     picks = None
     engine = "Local semantic search · MiniLM"
-    if visual:
+    if auto:
+        picks, locked, words, retrieval, engine, note = run_auto(
+            job, ffmpeg, source, duration, speech, progress, emit, send
+        )
+    elif visual:
         model = Model(1)
         engine = f"Local · CLIP + {model.name}"
         send(engine=engine)
@@ -166,7 +182,7 @@ def run(job):
         picks = local(parts, options, job["prompt"], job["count"])
     if not agents:
         picks = [(p, title, None) for p, title in picks]
-    if not picks:
+    if not picks and not auto:
         raise UserError(
             "No suitable passages found. Try a different topic or a broader request."
         )
@@ -179,6 +195,20 @@ def run(job):
         progress(f"Checking audio boundaries for clip {index}")
         spoken = [w for w in words if w[1] > clip.start and w[0] < clip.end]
         clip = refine(ffmpeg, source, clip, intervals, duration, job["bounds"][1])
+        if auto:
+            anchor = locked[candidate].anchor
+            if not (
+                locked[candidate].contains(clip)
+                and 0 <= clip.start < clip.end <= duration + 0.001
+                and job["bounds"][0] - 1e-6
+                <= clip.end - clip.start
+                <= job["bounds"][1] + 1e-6
+                and all(
+                    i == index or clip.start >= other.end or clip.end <= other.start
+                    for i, other in enumerate(intervals, 1)
+                )
+            ):
+                raise UserError("The final edit failed the evidence or timing checks.")
         if visual and not (
             clip.start <= anchor < clip.end
             and job["bounds"][0] - 1e-6
@@ -190,7 +220,7 @@ def run(job):
             )
         intervals[index - 1] = clip
         message = f"Rendering clip {index} of {len(picks)}"
-        if visual:
+        if anchor is not None:
             message = f"Rendering {clip.end - clip.start:.1f}s in 9:16. The selected frame appears {anchor - clip.start:.1f}s in."
         if agents:
             emit(
@@ -242,13 +272,14 @@ def run(job):
         )
         send(clip=clips[-1])
     (folder / "captions.ass").unlink(missing_ok=True)
-    note = (
+    note = note or (
         f"Found {len(picks)} of {job['count']} requested clips without overlap."
         if len(picks) < job["count"]
         else ""
     )
     if agents:
         manifest = {
+            "retrieval": retrieval,
             "evidence": evidence,
             "job": job,
             "events": events,

@@ -1,6 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { validate, youtubeId } from "../lib/input.ts";
+import { samples, sourceId, validate, youtubeId } from "../lib/input.ts";
+test("only listed NASA demos use the local video path", () => {
+  for (const s of samples) {
+    assert.equal(sourceId(s.url), s.id);
+    assert.equal(sourceId(s.url + "../other"), null);
+    assert.equal(youtubeId(s.url), null);
+  }
+});
 const id = "3PuHGKnboNY";
 test("recognizes individual videos only", () => {
   for (const path of [
@@ -29,6 +36,11 @@ test("requires bounded instructions and clip settings", () => {
     subtitles: true,
   };
   assert.equal(validate(settings), null);
+  assert.equal(
+    validate({ ...settings, workflow: "auto", url: samples[0].url }),
+    null,
+  );
+  assert.ok(validate({ ...settings, workflow: "auto", visualRank: 1 }));
   const visual = { ...settings, workflow: "visual" };
   assert.equal(validate(visual), null);
   assert.equal(validate({ ...visual, visualRank: 3 }), null);

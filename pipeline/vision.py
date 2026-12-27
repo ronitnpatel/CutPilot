@@ -97,17 +97,45 @@ def build_index(source, duration, progress):
     return times, embeddings
 
 
-def query_vector(prompt):
+def query_vectors(prompts):
     tokenizer = Tokenizer.from_file(weights("tokenizer.json"))
     tokenizer.enable_truncation(77)
-    description = re.sub(
-        r"^(?:find|show me|look for)\s+", "", prompt, flags=re.IGNORECASE
-    )
-    ids = tokenizer.encode(description).ids
-    vector = session("text").run(
-        ["text_embeds"], {"input_ids": np.array([ids], dtype=np.int64)}
-    )[0]
-    return normalize(vector)[0]
+    model = session("text")
+    vectors = []
+    for prompt in prompts:
+        description = re.sub(
+            r"^(?:find|show me|look for)\s+", "", prompt, flags=re.IGNORECASE
+        )
+        ids = tokenizer.encode(description).ids
+        vector = model.run(
+            ["text_embeds"], {"input_ids": np.array([ids], dtype=np.int64)}
+        )[0]
+        vectors.append(normalize(vector)[0])
+    return np.stack(vectors)
+
+
+def query_vector(prompt):
+    return query_vectors([prompt])[0]
+
+
+def guided_shortlist(times, vectors, query, ranges):
+    """Reserve nearby shots for each top dialogue hit before global suppression."""
+    scores = vectors @ query
+    candidates = []
+    for start, end in ranges:
+        indices = np.flatnonzero((times >= start) & (times <= end))
+        order = indices[np.argsort(-scores[indices].max(axis=1), kind="stable")]
+        kept = 0
+        for i in order:
+            if any(abs(times[i] - t) < 4 for t, _ in candidates):
+                continue
+            candidates.append((float(times[i]), int(scores[i].argmax())))
+            kept += 1
+            if kept == 2 or len(candidates) == 8:
+                break
+        if len(candidates) == 8:
+            break
+    return candidates
 
 
 def shortlist(times, vectors, query):
@@ -141,7 +169,7 @@ def detail_views(frame, region):
     return np.stack(views)
 
 
-def rerank(source, candidates, query, progress):
+def rerank(source, candidates, query, progress, ranges=()):
     results = []
     model = None
     with av.open(str(source)) as media:
@@ -175,11 +203,19 @@ def rerank(source, candidates, query, progress):
                 np.savez(tmp, times=times, vectors=vectors)
                 tmp.replace(path)
             with np.load(path, allow_pickle=False) as data:
+                times = data["times"]
                 scores = (data["vectors"] @ query).max(axis=1)
+                if ranges:
+                    keep = np.logical_or.reduce(
+                        [(times >= a) & (times <= b) for a, b in ranges]
+                    )
+                    if not keep.any():
+                        continue
+                    scores[~keep] = -np.inf
                 best = scores.argmax()
                 results.append(
                     {
-                        "time": round(float(data["times"][best]), 4),
+                        "time": round(float(times[best]), 4),
                         "score": round(float(scores[best]), 4),
                     }
                 )
@@ -220,7 +256,7 @@ def thumbnail(ffmpeg, source, timestamp):
     return "data:image/jpeg;base64," + base64.b64encode(jpeg).decode("ascii")
 
 
-def search(ffmpeg, source, duration, prompt, progress):
+def search(ffmpeg, source, duration, prompt, progress, *, ranges=(), alternatives=()):
     path = source.with_name(INDEX)
     if path.exists():
         progress("Reading saved CLIP frame index")
@@ -228,10 +264,23 @@ def search(ffmpeg, source, duration, prompt, progress):
             times, vectors = index["times"], index["embeddings"]
     else:
         times, vectors = build_index(source, duration, progress)
-    progress(f"Comparing your description with {len(times)} frames")
-    query = query_vector(prompt)
-    candidates = shortlist(times, vectors, query)
-    matches = rerank(source, candidates, query, progress)
+    if ranges:
+        nearby = np.logical_or.reduce([(times >= a) & (times <= b) for a, b in ranges])
+        progress(f"Comparing {nearby.sum()} frames around matching dialogue")
+        # Both cosines use the same CLIP encoder. Keep the original subject dominant.
+        vectors_text = query_vectors([prompt, *alternatives])
+        query = vectors_text[0]
+        if alternatives:
+            query = 0.65 * query + 0.35 * vectors_text[1:].mean(axis=0)
+        candidates = guided_shortlist(times[nearby], vectors[nearby], query, ranges)
+        matches = (
+            rerank(source, candidates, query, progress, ranges) if candidates else []
+        )
+    else:
+        progress(f"Comparing your description with {len(times)} frames")
+        query = query_vector(prompt)
+        candidates = shortlist(times, vectors, query)
+        matches = rerank(source, candidates, query, progress)
     for item in matches:
         item["image"] = thumbnail(ffmpeg, source, item["time"])
     return {
@@ -239,4 +288,5 @@ def search(ffmpeg, source, duration, prompt, progress):
         "shortlist": len(candidates),
         "duration": duration,
         "matches": matches,
+        **({"guidedFrames": int(nearby.sum())} if ranges else {}),
     }

@@ -1,0 +1,12 @@
+[
+  {"id":"M01","video":"hubble","prompt":"Find where she explains how gravity works using an animation.","targets":{"transcript":[72,82],"visual":[76,82]}},
+  {"id":"M02","video":"bennu","prompt":"Find where she explains how big the asteroid is with a visual example.","targets":{"transcript":[30,36],"visual":[30,41]}},
+  {"id":"M03","video":"hubble","prompt":"Find two dark dots crossing the face of a red star while she talks about two transiting planets.","targets":{"transcript":[145,150],"visual":[145,147]},"timing":true},
+  {"id":"M04","video":"bennu","prompt":"Find the Eiffel Tower and a skyscraper beside a gray asteroid while she explains the size of the asteroid compared to a large building.","targets":{"transcript":[30,36],"visual":[30,41]},"timing":true},
+  {"id":"M05","video":"hubble","prompt":"Find a glowing ball on a black wire grid with a curved yellow line while she explains how a massive cluster bends starlight and the volume rises.","targets":{"transcript":[72,82],"visual":[76,82],"audio":[69,72]},"timing":true},
+  {"id":"M06","video":"hubble","prompt":"What does she say about how much brighter the cluster makes a galaxy look?","targets":{"transcript":[89,95]}},
+  {"id":"M07","video":"bennu","prompt":"Find where she explains what happens to meteorites entering the atmosphere.","targets":{"transcript":[114,121]}},
+  {"id":"M08","video":"hubble","prompt":"Show me two dark dots crossing the face of a red star.","targets":{"visual":[145,147]}},
+  {"id":"M09","video":"hubble","prompt":"Where does the guest explain how astronauts replaced Hubble's gyroscopes?","targets":{},"expected":["transcript"]},
+  {"id":"M10","video":"bennu","prompt":"Find the white keyboard with black keycaps while she explains the size of the asteroid compared to a large building.","targets":{},"expected":["visual","transcript"]}
+]

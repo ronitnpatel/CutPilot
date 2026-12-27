@@ -1,11 +1,6 @@
 import { spawn } from "node:child_process";
 import path from "node:path";
-import {
-  lengths,
-  validate,
-  youtubeId,
-  type Settings,
-} from "../../../lib/input";
+import { lengths, validate, sourceId, type Settings } from "../../../lib/input";
 
 export const runtime = "nodejs";
 
@@ -25,7 +20,7 @@ export async function POST(request: Request) {
   const { prompt, count, length, layout, subtitles } = settings;
   const job = {
     workflow: settings.workflow ?? "classic",
-    id: youtubeId(settings.url),
+    id: sourceId(settings.url),
     prompt: prompt.trim(),
     count: settings.workflow === "visual" ? 1 : count,
     visualRank: settings.visualRank,

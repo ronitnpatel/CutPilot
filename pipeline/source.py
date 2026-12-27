@@ -9,6 +9,7 @@ import yt_dlp
 
 ROOT = Path(".cutpilot").resolve()
 MAX_SOURCE_SECONDS = 60 * 60
+DEMOS = {"nasa.bennu": "bennu", "nasa.hubble": "hubble"}
 
 
 class UserError(Exception):
@@ -36,6 +37,14 @@ def check_length(duration):
 
 
 def fetch(video_id, ffmpeg, progress):
+    if video_id in DEMOS:
+        progress("Opening cached NASA Goddard interview")
+        source = ROOT / "evaluation" / DEMOS[video_id] / "source.webm"
+        if not source.is_file():
+            raise UserError(
+                "This NASA sample is not cached. See docs/auto-search.md for setup."
+            )
+        return source, media_duration(source)
     directory = ROOT / "cache" / video_id
     directory.mkdir(exist_ok=True)
     source = directory / "source.mp4"
@@ -73,10 +82,15 @@ def fetch(video_id, ffmpeg, progress):
         raise UserError(
             "Could not get an MP4 under the download limit. Try a shorter video."
         )
+    duration = media_duration(source)
+    os.utime(directory, None)
+    return source, duration
+
+
+def media_duration(source):
     with av.open(str(source)) as media:
         if not media.streams.audio or not media.streams.video or not media.duration:
             raise UserError("The source must include video and spoken audio.")
         duration = media.duration / av.time_base
         check_length(duration)
-    os.utime(directory, None)
-    return source, duration
+    return duration

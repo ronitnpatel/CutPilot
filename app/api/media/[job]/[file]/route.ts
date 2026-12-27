@@ -2,6 +2,7 @@ import { createReadStream } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
 import { Readable } from "node:stream";
 import path from "node:path";
+import { samples } from "../../../../../lib/input";
 
 export const runtime = "nodejs";
 
@@ -11,8 +12,10 @@ export async function GET(
 ) {
   const { job, file } = await context.params;
   const source = /^[a-zA-Z0-9_-]{11}$/.test(job) && file === "source.mp4";
+  const sample = samples.find((s) => s.id === job && file === "source.webm");
   if (
     !source &&
+    !sample &&
     (!/^[0-9a-f]{32}$/.test(job) ||
       (file !== "workflow.json" && !/^[1-5]\.mp4$/.test(file)))
   )
@@ -20,8 +23,8 @@ export async function GET(
   const video = path.join(
     process.cwd(),
     ".cutpilot",
-    source ? "cache" : "jobs",
-    job,
+    sample ? "evaluation" : source ? "cache" : "jobs",
+    sample ? sample.id.slice(5) : job,
     file,
   );
   const info = await stat(video).catch(() => null);
@@ -35,7 +38,7 @@ export async function GET(
     });
   const { size } = info;
   const headers = new Headers({
-    "Content-Type": "video/mp4",
+    "Content-Type": sample ? "video/webm" : "video/mp4",
     "Accept-Ranges": "bytes",
     "Cache-Control": "private, no-store",
   });

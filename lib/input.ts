@@ -5,7 +5,7 @@ export const lengths = {
   "50–60 sec": [50, 60],
 } as const;
 export type Settings = {
-  workflow?: "agents" | "classic" | "visual";
+  workflow?: "auto" | "agents" | "classic" | "visual";
   visualRank?: number;
   url: string;
   prompt: string;
@@ -48,12 +48,35 @@ export function youtubeId(value: string) {
     return null;
   }
 }
+export const samples = [
+  {
+    id: "nasa.bennu",
+    name: "Bennu",
+    url: "https://svs.gsfc.nasa.gov/12713/",
+    prompt:
+      "Find where she explains how big the asteroid is with a visual example.",
+  },
+  {
+    id: "nasa.hubble",
+    name: "Hubble",
+    url: "https://svs.gsfc.nasa.gov/12299/",
+    prompt: "Find where she explains how gravity works using an animation.",
+  },
+] as const;
+export function sourceId(url: string) {
+  return (
+    samples.find((sample) => sample.url === url.trim())?.id ?? youtubeId(url)
+  );
+}
+export function sourceVideo(id: string) {
+  return `/api/media/${id}/source.${id.startsWith("nasa.") ? "webm" : "mp4"}`;
+}
 export function validate(input: Settings) {
   if (
     !input ||
     typeof input.url !== "string" ||
     input.url.length > 2048 ||
-    !youtubeId(input.url)
+    !sourceId(input.url)
   )
     return "Enter a valid YouTube video link.";
   if (
@@ -64,7 +87,7 @@ export function validate(input: Settings) {
     return "Describe the moments you want in 1–600 characters.";
   if (
     (input.workflow !== undefined &&
-      !["agents", "classic", "visual"].includes(input.workflow)) ||
+      !["auto", "agents", "classic", "visual"].includes(input.workflow)) ||
     (input.visualRank !== undefined &&
       (input.workflow !== "visual" ||
         !Number.isInteger(input.visualRank) ||
