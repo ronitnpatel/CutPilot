@@ -2,8 +2,12 @@ node_modules/
 .next/
 .venv/
 .ruff_cache/
+.pytest_cache/
+.coverage
 .cutpilot/
 exports/
+playwright-report/
+test-results/
 __pycache__/
 *.log
 .env*

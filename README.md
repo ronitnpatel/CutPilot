@@ -2,9 +2,27 @@
 
 CutPilot turns a YouTube video and a natural language request into captioned vertical clips, so users can find and share specific moments in long videos. I built it as a **multimodal AI system** that searches dialogue, on-screen visuals, and audio cues, runs independent searches in parallel, and uses a **multi-agent workflow** to select, edit, and review each clip. The interface shows the supporting evidence and lets viewers replay agent decisions and inspect tool timings.
 
-[Architecture](#architecture) · [Multimodal search](#multimodal-search) · [AI agents](#ai-agents-and-parallel-execution) · [Run locally](#run-locally) · [Benchmarks](#evaluation-and-benchmarks) · [Repository structure](#repository-structure)
+[Architecture](#architecture) · [Multimodal search](#multimodal-search) · [AI agents](#ai-agents-and-parallel-execution) · [Benchmarks](#evaluation-and-benchmarks) · [Repository structure](#repository-structure)
 
 ## Demo video
+
+### Multimodal AI walkthrough · 2:51
+
+Follow a live Hubble search through multimodal retrieval, parallel tool execution, temporal evidence fusion, and the Scout, Editor, and Reviewer agents. The walkthrough uses on-screen explanations and focus highlights.
+
+[![CutPilot Hubble multimodal walkthrough](docs/demos/hubble-multimodal.png)](docs/demos/hubble-multimodal.mp4)
+
+[**Open the Hubble walkthrough** · 2 minutes 51 seconds](docs/demos/hubble-multimodal.mp4)
+
+### Earlier demos
+
+https://github.com/user-attachments/assets/e7fd2989-81de-49f9-b6bc-841309eb4634
+
+[**Open the Topic Search video** · 47 seconds](https://github.com/user-attachments/assets/e7fd2989-81de-49f9-b6bc-841309eb4634)
+
+https://github.com/user-attachments/assets/129b9aed-775a-4c96-8657-1bcb77c153d7
+
+[**Open the Visual Search video** · 51 seconds](https://github.com/user-attachments/assets/129b9aed-775a-4c96-8657-1bcb77c153d7)
 
 ## Architecture
 
@@ -53,20 +71,6 @@ The **Python orchestrator** dispatches independent retrieval tools concurrently 
 - **Local inference and structured outputs.** Ollama serves Phi-3 Mini for agent decisions, and ONNX Runtime runs retrieval models. JSON schemas and allowlisted tool choices keep model decisions within the job's permitted actions. [Agents](pipeline/agents.py) · [Tool dispatcher](pipeline/tools.py)
 - **Validation and video export.** The pipeline checks clip duration and evidence coverage during selection and after boundary refinement. FFmpeg exports a 720 × 1280 MP4 with timed captions and a choice of blurred background or center crop. [Orchestration](pipeline/main.py) · [Rendering](pipeline/render.py)
 - **Observability and replay.** The Next.js interface streams agent handoffs, tool calls, and timing data from the Python worker. Viewers can inspect evidence thumbnails and timestamps, see which searches overlapped, and replay a saved workflow. [Workflow UI](app/workflow.tsx) · [Streaming API](app/api/clips/route.ts)
-
-## Run locally
-
-Use Node.js with npm, Python 3.13, and a running Ollama server. From the repository root on Windows:
-
-```powershell
-py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-ollama pull phi3:mini
-npm ci
-npm run dev
-```
-
-Open [CutPilot on localhost](http://127.0.0.1:3000/) and select **Auto**. Try the Hubble sample with “Find where she explains how gravity works using an animation.” View the evidence timeline and **Tool calls**, then use **Replay handoffs** to follow the agent decisions. [Sample setup and walkthrough](docs/auto-search.md)
 
 ## Evaluation and benchmarks
 
