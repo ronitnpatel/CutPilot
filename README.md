@@ -10,19 +10,7 @@ CutPilot turns a YouTube video and a natural language request into captioned ver
 
 Follow a live Hubble search through multimodal retrieval, parallel tool execution, temporal evidence fusion, and the Scout, Editor, and Reviewer agents. The walkthrough uses on-screen explanations and focus highlights.
 
-[![CutPilot Hubble multimodal walkthrough](docs/demos/hubble-multimodal.png)](docs/demos/hubble-multimodal.mp4)
-
-[**Open the Hubble walkthrough** · 2 minutes 51 seconds](docs/demos/hubble-multimodal.mp4)
-
-### Earlier demos
-
-https://github.com/user-attachments/assets/e7fd2989-81de-49f9-b6bc-841309eb4634
-
-[**Open the Topic Search video** · 47 seconds](https://github.com/user-attachments/assets/e7fd2989-81de-49f9-b6bc-841309eb4634)
-
-https://github.com/user-attachments/assets/129b9aed-775a-4c96-8657-1bcb77c153d7
-
-[**Open the Visual Search video** · 51 seconds](https://github.com/user-attachments/assets/129b9aed-775a-4c96-8657-1bcb77c153d7)
+https://github.com/user-attachments/assets/30ed3037-381c-491f-b168-2b2e7f147b87
 
 ## Architecture
 
