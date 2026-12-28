@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/30ed3037-381c-491f-b168-2b2e7f147b87
+
 # CutPilot
 
 CutPilot turns a YouTube video and a natural language request into captioned vertical clips, so users can find and share specific moments in long videos. I built it as a **multimodal AI system** that searches dialogue, on-screen visuals, and audio cues, runs independent searches in parallel, and uses a **multi-agent workflow** to select, edit, and review each clip. The interface shows the supporting evidence and lets viewers replay agent decisions and inspect tool timings.
